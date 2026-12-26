@@ -1,0 +1,20 @@
+# Postgres with pgvector, for the playground only. On port 5433, so it doesn't meet a Postgres you already run.
+services:
+  db:
+    image: pgvector/pgvector:pg18
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: playground
+      POSTGRES_PASSWORD: playground
+      POSTGRES_DB: playground
+    # Only this machine can reach it.
+    ports:
+      - "127.0.0.1:5433:5432"
+    healthcheck:
+      test: ["CMD", "pg_isready", "--host=127.0.0.1", "--username=playground"]
+      interval: 1s
+      retries: 60
+    volumes:
+      - playground-db:/var/lib/postgresql
+volumes:
+  playground-db:

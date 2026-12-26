@@ -1,0 +1,7 @@
+sentences.txt: 1,000 English sentences from the Tatoeba corpus (https://tatoeba.org), as of
+2018-11-17, by Tatoeba's contributors. Licensed under CC BY 2.0 FR
+(https://creativecommons.org/licenses/by/2.0/fr/). See https://tatoeba.org/eng/terms_of_use.
+
+Copied unchanged from the LASER project's Tatoeba test set, file
+data/tatoeba/v1/tatoeba.fra-eng.eng at commit d7e2544234c1d2a7076280944bdc2637f98ef3c2 of
+https://github.com/facebookresearch/LASER.
