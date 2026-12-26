@@ -1,6 +1,6 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { loadSentences } from "../server/sentences.ts";
-import { add, clearSeeded, count, RRF_K, search, seed } from "../server/store.ts";
+import { add, clear, count, RRF_K, search, seed } from "../server/store.ts";
 import { createTestSql, fakeEmbedder, SENTENCES } from "./fake.ts";
 
 let sql: Awaited<ReturnType<typeof createTestSql>>;
@@ -44,18 +44,17 @@ describe("seed", () => {
   });
 });
 
-describe("clearSeeded", () => {
-  it("removes the seeded sentences and keeps yours, which a search still finds", async () => {
+describe("clear", () => {
+  it("removes every sentence, seeded and yours, so a search finds nothing", async () => {
     await seed(sql, fakeEmbedder, SENTENCES);
     await add(sql, fakeEmbedder, ["I am happy."]);
-    expect(await clearSeeded(sql)).toEqual({ cleared: 5 });
-    expect(await count(sql)).toEqual({ sentences: 1, yours: 1 });
-    const { hits } = await search(sql, fakeEmbedder, "happy");
-    expect(hits.map(({ text, yours }) => [text, yours])).toEqual([["I am happy.", true]]);
+    expect(await clear(sql)).toEqual({ cleared: 6 });
+    expect(await count(sql)).toEqual({ sentences: 0, yours: 0 });
+    expect((await search(sql, fakeEmbedder, "happy")).hits).toEqual([]);
   });
 
   it("does nothing before there is a table", async () => {
-    expect(await clearSeeded(sql)).toEqual({ cleared: 0 });
+    expect(await clear(sql)).toEqual({ cleared: 0 });
   });
 });
 

@@ -1,13 +1,13 @@
 /**
- * The playground's HTTP service: GET /api/status, POST /api/seed?count=, POST /api/clear (the seeded
- * sentences, not yours), POST /api/sentences (your own,
+ * The playground's HTTP service: GET /api/status, POST /api/seed?count=, POST /api/clear (every
+ * sentence), POST /api/sentences (your own,
  * as JSON { "text": "one sentence a line" }) and GET /api/search?q=&meaning=.
  * Vite runs it inside its dev server (see vite.config.ts), so the page and the service share one port.
  */
 import type { IncomingMessage, ServerResponse } from "node:http";
 import type { Embedder } from "./embedder.ts";
 import { pick } from "./sentences.ts";
-import { add, clearSeeded, count, search, seed, type Sql } from "./store.ts";
+import { add, clear, count, search, seed, type Sql } from "./store.ts";
 import type { Status } from "./types.ts";
 
 /** At most this many sentences at a time, of at most this many characters each. */
@@ -44,7 +44,7 @@ export function createApi(deps: { sql: Sql; embedder: Embedder; sentences: strin
       }
       return write(() => seed(sql, embedder, pick(sentences, wanted)));
     },
-    "POST /api/clear": async () => write(() => clearSeeded(sql)),
+    "POST /api/clear": async () => write(() => clear(sql)),
     "POST /api/sentences": async (_url, request) => {
       const { text } = (await readJson(request)) as { text?: unknown };
       if (typeof text !== "string") throw new Failure(400, 'Send { "text": "one sentence a line" }.');

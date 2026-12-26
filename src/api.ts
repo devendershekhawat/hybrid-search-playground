@@ -5,8 +5,8 @@ export const getStatus = (): Promise<Status> => call("/api/status");
 
 export const seed = (count: number): Promise<SeedResult> => call(`/api/seed?count=${count}`, { method: "POST" });
 
-/** Deletes the seeded sentences and keeps yours. */
-export const clearSeeded = (): Promise<{ cleared: number }> => call("/api/clear", { method: "POST" });
+/** Deletes every sentence, seeded and yours. */
+export const clearAll = (): Promise<{ cleared: number }> => call("/api/clear", { method: "POST" });
 
 /** Your own sentences, one a line. */
 export const addSentences = (text: string): Promise<AddResult> =>

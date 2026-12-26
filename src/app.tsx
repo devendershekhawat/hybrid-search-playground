@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import type { Hit, SearchResult, Status } from "../server/types.ts";
-import { addSentences, clearSeeded, getStatus, search, seed } from "./api.ts";
+import { addSentences, clearAll, getStatus, search, seed } from "./api.ts";
 
 /** How long typing must pause before a search runs. */
 const DEBOUNCE_MS = 250;
@@ -68,8 +68,9 @@ export function App() {
 
   const onClear = () =>
     write(async () => {
-      const { cleared } = await clearSeeded();
-      return `Cleared ${cleared} seeded sentences. Yours are still there.`;
+      const { cleared } = await clearAll();
+      setResult(undefined);
+      return `Cleared all ${cleared} sentences.`;
     });
 
   const onAdd = () =>
@@ -106,7 +107,7 @@ export function App() {
           Seed {count} random sentences
         </button>
         <button type="button" disabled={busy || !status?.sentences} onClick={() => void onClear()}>
-          Clear seeded
+          Clear all
         </button>
         <span className="muted">
           {typeof status?.sentences === "number"
