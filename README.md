@@ -54,7 +54,8 @@ pnpm start                         # starts Postgres in Docker, then the app
 ```
 
 Open http://localhost:3100, press **Seed**, and search. Then add your own sentences in the box, one a line (try
-"I am happy." and "I am not happy."), and search for them: they are searchable as soon as they are added.
+"I am happy." and "I am not happy."), and search for them: they are searchable as soon as they are added. **Clear seeded** removes the seeded sentences and
+keeps yours, so you can search only your own.
 
 To use another Postgres or model, copy `.env.example` to `.env.local` and change it.
 

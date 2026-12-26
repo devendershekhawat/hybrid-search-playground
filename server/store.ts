@@ -98,6 +98,13 @@ export async function seed(sql: Sql, embedder: Embedder, sentences: string[]): P
   return { sentences: sentences.length, embedMs, insertMs, indexMs: elapsed(started) };
 }
 
+/** Deletes the seeded sentences and keeps the ones you added. Their index entries go with them. */
+export async function clearSeeded(sql: Sql): Promise<{ cleared: number }> {
+  if ((await count(sql)).sentences === null) return { cleared: 0 };
+  const deleted = await sql.query<{ id: number }>("DELETE FROM sentences WHERE NOT yours RETURNING id");
+  return { cleared: deleted.length };
+}
+
 /** Adds your own sentences. The indexes take them in as they are inserted, so a search finds them at once. */
 export async function add(sql: Sql, embedder: Embedder, sentences: string[]): Promise<AddResult> {
   const started = performance.now();
