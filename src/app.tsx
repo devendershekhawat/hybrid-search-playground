@@ -7,7 +7,8 @@ const DEBOUNCE_MS = 250;
 
 export function App() {
   const [status, setStatus] = useState<Status>();
-  const [count, setCount] = useState(500);
+  // Every sentence in the file by default, so a line you know is in it is in the table too.
+  const [count, setCount] = useState(1000);
   const [busy, setBusy] = useState(false);
   const [own, setOwn] = useState("");
   const [note, setNote] = useState("");
@@ -175,7 +176,8 @@ function Results({ result }: { result: SearchResult }) {
         Words looked for: {result.words.length ? result.words.join(", ") : "none (all were stop words)"}. Embedding the
         query {result.embedMs} ms, both searches and the merge {result.searchMs} ms.
       </p>
-      <table>
+      {result.hits.length === 0 && <p>No sentence in the table has these words.</p>}
+      <table hidden={result.hits.length === 0}>
         <thead>
           <tr>
             <th>#</th>

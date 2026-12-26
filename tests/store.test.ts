@@ -1,4 +1,5 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
+import { loadSentences } from "../server/sentences.ts";
 import { add, count, RRF_K, search, seed } from "../server/store.ts";
 import { createTestSql, fakeEmbedder, SENTENCES } from "./fake.ts";
 
@@ -105,6 +106,18 @@ describe("search", () => {
     const meaningOnly = await search(sql, fakeEmbedder, "weather", { words: 0, meaning: 2 });
     expect(meaningOnly.hits).toHaveLength(SENTENCES.length);
     for (const { meaning, rrf } of meaningOnly.hits) expect(rrf).toBeCloseTo(2 / (RRF_K + (meaning?.rank ?? 0)), 10);
+  });
+
+  it("finds every seeded sentence with a word when only words count", async () => {
+    await seed(sql, fakeEmbedder, await loadSentences());
+    const { hits } = await search(sql, fakeEmbedder, "happy", { words: 2, meaning: 0 });
+    expect(hits.map(({ text }) => text).sort()).toEqual([
+      "Happy birthday, Muiriel!",
+      "I am not happy.",
+      "I'm not happy.",
+      "If you could come, I'd be really happy.",
+    ]);
+    expect(hits.every((hit) => hit.words !== null)).toBe(true);
   });
 
   it("ranks the words of a search by how often they appear", async () => {
